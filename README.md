@@ -8,9 +8,9 @@ Official Homebrew Tap for **[cairn](https://github.com/y-mitsuyoshi/cairn)** —
 
 ## Install / インストール
 
-`cairn` is published as a deep ad-hoc signed Apache-2.0 open-source build. This cask automatically clears quarantine (`xattr -cr /Applications/cairn.app`, no `sudo`) during installation so `cairn` opens right away.
+`cairn` is published as a deep ad-hoc signed Apache-2.0 open-source build. This cask automatically strips `com.apple.quarantine` (`xattr -dr com.apple.quarantine /Applications/cairn.app`, no `sudo`) during installation so `cairn` opens right away.
 
-`cairn` は ad-hoc 署名済みの Apache-2.0 オープンソースビルドとして配布しています。インストール時に検疫属性（`xattr -cr /Applications/cairn.app`、sudo 不要）を自動解除するため、そのまま起動できます。
+`cairn` は ad-hoc 署名済みの Apache-2.0 オープンソースビルドとして配布しています。インストール時に検疫属性（`xattr -dr com.apple.quarantine /Applications/cairn.app`、sudo 不要）を自動解除するため、そのまま起動できます。
 
 ```bash
 # Install / インストール
@@ -29,8 +29,10 @@ brew uninstall --cask --zap cairn
 If macOS ever prompts on launch (for example after a manual `.dmg` drag-and-drop), run once:
 
 ```bash
-xattr -cr /Applications/cairn.app
+xattr -dr com.apple.quarantine /Applications/cairn.app
 ```
+
+Or open **System Settings -> Privacy & Security -> Open Anyway** (システム設定 → プライバシーとセキュリティ → このまま開く).
 
 ## License
 

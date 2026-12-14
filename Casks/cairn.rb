@@ -17,18 +17,21 @@ cask "cairn" do
 
   postflight do
     system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/cairn.app"],
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/cairn.app"],
+                   must_succeed: false,
                    sudo: false
   end
 
   caveats <<~EOS
     cairn is currently distributed as a deep ad-hoc signed Apache-2.0 open-source build.
-    This cask automatically clears the macOS quarantine attribute during installation
+    This cask automatically strips com.apple.quarantine during installation
     so cairn opens right away on Apple Silicon.
 
     If macOS ever prompts on launch, run once:
 
-      xattr -cr /Applications/cairn.app
+      xattr -dr com.apple.quarantine /Applications/cairn.app
+
+    Or open System Settings -> Privacy & Security -> Open Anyway.
   EOS
 
   zap trash: [
