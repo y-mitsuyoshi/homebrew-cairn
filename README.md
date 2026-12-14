@@ -19,6 +19,9 @@ brew install --cask y-mitsuyoshi/cairn/cairn
 # Upgrade / アップグレード
 brew upgrade --cask y-mitsuyoshi/cairn/cairn
 
+# Reinstall / 再インストール（同一バージョンの再適用）
+brew update && brew reinstall --cask y-mitsuyoshi/cairn/cairn
+
 # Uninstall / アンインストール
 brew uninstall --cask cairn
 

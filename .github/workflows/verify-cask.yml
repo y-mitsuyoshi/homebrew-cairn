@@ -1,0 +1,50 @@
+name: Verify macOS Homebrew Cask
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-cask:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Update Homebrew and link local tap
+        run: |
+          set -euo pipefail
+          brew update
+          brew --version
+          TAP_DIR="$(brew --repository)/Library/Taps/y-mitsuyoshi/homebrew-cairn"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+
+      - name: Install cask and verify zero deprecation warnings
+        run: |
+          set -euo pipefail
+          LOG="/tmp/brew-install.log"
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask --verbose y-mitsuyoshi/cairn/cairn 2>&1 | tee "$LOG"
+          if grep -E "Warning: Calling .* is deprecated" "$LOG"; then
+            echo "ERROR: Deprecated Cask syntax warning detected!"
+            exit 1
+          fi
+          echo "PASS: Zero Cask deprecation warnings"
+
+      - name: Verify quarantine attribute is completely stripped and signature is valid
+        run: |
+          set -euo pipefail
+          test -d "/Applications/cairn.app"
+          if xattr -lr "/Applications/cairn.app" | grep -q "com.apple.quarantine"; then
+            echo "ERROR: com.apple.quarantine is still present on /Applications/cairn.app!"
+            xattr -lr "/Applications/cairn.app" | grep "com.apple.quarantine" | head -n 20
+            exit 1
+          fi
+          echo "PASS: Zero com.apple.quarantine attributes anywhere in /Applications/cairn.app"
+          codesign --verify --deep --strict --verbose=2 "/Applications/cairn.app"
+          echo "PASS: codesign --verify --deep --strict succeeded"
