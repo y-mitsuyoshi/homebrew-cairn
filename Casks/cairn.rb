@@ -2,7 +2,7 @@ cask "cairn" do
   arch arm: "arm64"
 
   version "0.2.0"
-  sha256 "1fc2aebd2ae2fc49321b745865feed940ff523386c14ce274f4d76a5363a5ac8"
+  sha256 "d994ad4619f0d112cc0a5ed066851c7909af001e208e87f55dc3cda7ee4bdde9"
 
   url "https://github.com/y-mitsuyoshi/cairn/releases/download/v#{version}/cairn-macos-arm64.dmg",
       verified: "github.com/y-mitsuyoshi/cairn/"
