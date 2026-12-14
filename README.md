@@ -1,6 +1,6 @@
 # homebrew-cairn
 
-Official Homebrew Tap for **[cairn](https://github.com/y-mitsuyoshi/cairn)** — a fast, secure Apache-2.0 multi-paradigm database client supporting 20 SQL & NoSQL engines.
+Official Homebrew Tap for **[cairn](https://github.com/y-mitsuyoshi/cairn)** — a fast, secure Apache-2.0 multi-paradigm database client for SQL & NoSQL engines.
 
 - **Homepage**: https://cairn-web.uma-core-edge.workers.dev
 - **Source & Releases**: https://github.com/y-mitsuyoshi/cairn
@@ -8,22 +8,28 @@ Official Homebrew Tap for **[cairn](https://github.com/y-mitsuyoshi/cairn)** —
 
 ## Install / インストール
 
-`cairn` is currently published as an unsigned Apache-2.0 open-source build. Use `--no-quarantine` to launch directly without macOS Gatekeeper prompts.
+`cairn` is published as a deep ad-hoc signed Apache-2.0 open-source build. This cask automatically clears quarantine (`xattr -cr /Applications/cairn.app`, no `sudo`) during installation so `cairn` opens right away.
 
-`cairn` は現在、未署名の Apache-2.0 オープンソースビルドとして配布しています。`--no-quarantine` を付けてインストールすると、macOS Gatekeeper の警告なしでそのまま起動できます。
+`cairn` は ad-hoc 署名済みの Apache-2.0 オープンソースビルドとして配布しています。インストール時に検疫属性（`xattr -cr /Applications/cairn.app`、sudo 不要）を自動解除するため、そのまま起動できます。
 
 ```bash
 # Install / インストール
-brew install --cask --no-quarantine y-mitsuyoshi/cairn/cairn
+brew install --cask y-mitsuyoshi/cairn/cairn
 
 # Upgrade / アップグレード
-brew upgrade --cask --no-quarantine y-mitsuyoshi/cairn/cairn
+brew upgrade --cask y-mitsuyoshi/cairn/cairn
 
 # Uninstall / アンインストール
 brew uninstall --cask cairn
 
 # Uninstall and remove local app data / 設定・キャッシュも含めて削除
 brew uninstall --cask --zap cairn
+```
+
+If macOS ever prompts on launch (for example after a manual `.dmg` drag-and-drop), run once:
+
+```bash
+xattr -cr /Applications/cairn.app
 ```
 
 ## License
