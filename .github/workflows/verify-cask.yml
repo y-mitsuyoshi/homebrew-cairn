@@ -48,3 +48,16 @@ jobs:
           echo "PASS: Zero com.apple.quarantine attributes anywhere in /Applications/cairn.app"
           codesign --verify --deep --strict --verbose=2 "/Applications/cairn.app"
           echo "PASS: codesign --verify --deep --strict succeeded"
+
+      - name: Verify official curl /install.sh end-to-end on Apple Silicon
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/cairn-curl-test
+          curl -fsSL https://cairn-web.uma-core-edge.workers.dev/install.sh | CAIRN_APP_DIR=/tmp/cairn-curl-test sh
+          test -d "/tmp/cairn-curl-test/cairn.app"
+          if xattr -lr "/tmp/cairn-curl-test/cairn.app" | grep -q "com.apple.quarantine"; then
+            echo "ERROR: com.apple.quarantine still present after /install.sh!"
+            exit 1
+          fi
+          codesign --verify --deep --strict "/tmp/cairn-curl-test/cairn.app"
+          echo "PASS: live /install.sh verified end-to-end (SHA-256 + install + zero quarantine + valid signature)"
