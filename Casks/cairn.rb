@@ -1,6 +1,6 @@
 cask "cairn" do
-  version "0.2.0"
-  sha256 "0ed97721285e4ccc9d4424c5fa0dcec0a8ef17e3134f3d3b035ae7160aa04c7a"
+  version "0.3.0"
+  sha256 "478b32c14883e739c2b0503a83ec157b58abf085e60bc7f940cb50b03245f1a1"
 
   url "https://github.com/y-mitsuyoshi/cairn/releases/download/v#{version}/cairn-macos-arm64.dmg"
   name "cairn"
